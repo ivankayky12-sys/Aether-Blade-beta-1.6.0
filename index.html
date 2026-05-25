@@ -1,0 +1,664 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Aether Blade - Moonlord Games</title>
+    
+    <!-- Importando fontes profissionais -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIÁVEIS GERAIS --- */
+        :root {
+            --primary: #66FCF1;
+            --primary-dim: rgba(102, 252, 241, 0.4);
+            --primary-glow: rgba(102, 252, 241, 0.8);
+            --dark: #020205;
+            --dark-blue: #030814;
+            --danger: #ED254E;
+            --toxic: #9b2dfc;
+            --white: #FFFFFF;
+            --font-title: 'Cinzel', serif;
+            --font-main: 'Montserrat', sans-serif;
+            
+            /* Cores de Profundidade Atmosférica */
+            --sky-top: #010614; --sky-mid: #051433; --sky-bot: #0a2550;
+            --mountain-back: #081a3d; --mountain-mid: #05122b;
+            --ruins-far: #040f26; --ruins-main: #030a1c;
+            --forest-back: #020817; --forest-mid: #01040a; --forest-front: #000103;
+            --lake-top: #0b2b4f; --lake-mid: #051733; --lake-bot: #020712;
+        }
+
+        /* --- BASE E RESET --- */
+        body, html {
+            margin: 0; padding: 0; background: var(--dark);
+            overflow: hidden; touch-action: none;
+            font-family: var(--font-main);
+            user-select: none; -webkit-user-select: none;
+            width: 100vw; height: 100vh; position: fixed; top: 0; left: 0;
+        }
+
+        h1 { margin: 0; font-family: var(--font-title); font-weight: 800; letter-spacing: 6px; }
+
+        #ui-layer { position: absolute; inset: 0; pointer-events: none; z-index: 100; }
+        
+        canvas { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            object-fit: contain; background: #000; z-index: 5;
+        } 
+
+        /* --- TELA DE ROTAÇÃO --- */
+        #rotate-overlay {
+            position: fixed; inset: 0; background: var(--dark-blue); z-index: 9999; display: none;
+            flex-direction: column; justify-content: center; align-items: center;
+            color: var(--primary); text-align: center; padding: 20px; box-sizing: border-box;
+        }
+        .rotate-icon { font-size: 60px; margin-bottom: 20px; animation: rotateAnim 2s infinite ease-in-out; }
+        @keyframes rotateAnim { 0% { transform: rotate(0deg); } 50% { transform: rotate(-90deg); } 100% { transform: rotate(-90deg); } }
+        .rotate-text { font-family: var(--font-title); font-size: clamp(18px, 4vw, 24px); font-weight: bold; letter-spacing: 2px; text-shadow: 0 0 10px rgba(102, 252, 241, 0.5); }
+
+        @media screen and (orientation: portrait) {
+            #ui-layer, canvas { display: none !important; }
+            #rotate-overlay { display: flex !important; }
+        }
+
+        /* --- TELAS (SCREENS) --- */
+        .screen {
+            position: absolute; inset: 0; display: flex; flex-direction: column; 
+            align-items: center; justify-content: center;
+            pointer-events: auto; color: var(--white); z-index: 110;
+        }
+        .screen-bg-sub { background: radial-gradient(circle at center, #07152b 0%, #02050f 100%); z-index: 130; }
+        .screen-bg-sub::before {
+            content: ''; position: absolute; inset: 0;
+            background-image: radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)), radial-gradient(1.5px 1.5px at 150px 70px, #66FCF1, rgba(0,0,0,0));
+            background-size: 300px 300px; opacity: 0.2; pointer-events: none;
+        }
+        .hidden { display: none !important; }
+
+        /* --- CENA DE FUNDO --- */
+        .cinematic-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: linear-gradient(to bottom, var(--sky-top) 0%, var(--sky-mid) 40%, var(--sky-bot) 100%); }
+        .bg-stars-layer { position: absolute; inset: 0; pointer-events: none; }
+        .stars-1 { background-image: radial-gradient(1px 1px at 40px 60px, #fff, transparent), radial-gradient(1.5px 1.5px at 150px 90px, var(--primary), transparent), radial-gradient(1px 1px at 250px 20px, #fff, transparent); background-size: 350px 350px; animation: twinkle 4s infinite alternate; opacity: 0.8; }
+        .stars-2 { background-image: radial-gradient(2px 2px at 80px 120px, var(--primary), transparent), radial-gradient(1px 1px at 200px 40px, #fff, transparent), radial-gradient(1.5px 1.5px at 350px 180px, #fff, transparent); background-size: 450px 450px; animation: twinkle 7s infinite alternate-reverse; opacity: 0.5; }
+        .stars-3 { background-image: radial-gradient(1px 1px at 20px 220px, #fff, transparent), radial-gradient(1.5px 1.5px at 120px 300px, var(--primary), transparent), radial-gradient(2px 2px at 280px 250px, #fff, transparent); background-size: 550px 550px; animation: twinkle 5s infinite alternate; opacity: 0.9; }
+
+        .bg-moon-massive {
+            position: absolute; top: -10vh; right: -5vw; width: 80vh; height: 80vh; border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.1) 0%, rgba(102, 252, 241, 0.04) 40%, transparent 65%);
+            box-shadow: inset -50px -50px 100px rgba(0,0,0,0.6), 0 0 150px rgba(102, 252, 241, 0.15); border: 1px solid rgba(255, 255, 255, 0.04); opacity: 0.9; pointer-events: none;
+        }
+
+        .layer-mountains-back { position: absolute; bottom: 35%; width: 100%; height: 50%; background: var(--mountain-back); clip-path: polygon(0 100%, 0 60%, 10% 40%, 25% 65%, 40% 20%, 55% 55%, 70% 30%, 85% 60%, 100% 40%, 100% 100%); opacity: 0.7; filter: blur(1px); }
+        .layer-mountains-mid { position: absolute; bottom: 32%; width: 100%; height: 40%; background: var(--mountain-mid); clip-path: polygon(0 100%, 0 50%, 15% 30%, 30% 60%, 45% 40%, 65% 65%, 80% 35%, 95% 55%, 100% 45%, 100% 100%); }
+
+        .layer-ruins-far { position: absolute; bottom: 32%; width: 100%; height: 30%; pointer-events: none; filter: drop-shadow(0 0 8px rgba(102, 252, 241, 0.2)); }
+        .rf-1 { position: absolute; left: 10%; bottom: 0; width: 5%; height: 60%; background: var(--ruins-far); clip-path: polygon(10% 100%, 10% 40%, 50% 10%, 90% 40%, 90% 100%); }
+        .rf-2 { position: absolute; left: 75%; bottom: 0; width: 6%; height: 75%; background: var(--ruins-far); clip-path: polygon(20% 100%, 20% 30%, 50% 0, 80% 30%, 80% 100%); }
+        .rf-3 { position: absolute; left: 68%; bottom: 0; width: 4%; height: 50%; background: var(--ruins-far); clip-path: polygon(0 100%, 0 20%, 50% 10%, 100% 20%, 100% 100%); }
+
+        .layer-forest-back { position: absolute; bottom: 32%; width: 100%; height: 15%; background: var(--forest-back); clip-path: polygon(0 100%, 0 60%, 2% 40%, 4% 65%, 6% 35%, 8% 55%, 10% 30%, 12% 60%, 14% 35%, 16% 50%, 18% 40%, 20% 60%, 22% 35%, 24% 65%, 26% 40%, 28% 55%, 30% 30%, 32% 60%, 34% 45%, 36% 65%, 38% 35%, 40% 50%, 42% 40%, 44% 60%, 46% 35%, 48% 65%, 50% 40%, 52% 55%, 54% 30%, 56% 60%, 58% 35%, 60% 50%, 62% 40%, 64% 60%, 66% 35%, 68% 65%, 70% 40%, 72% 55%, 74% 30%, 76% 60%, 78% 35%, 80% 50%, 82% 40%, 84% 60%, 86% 35%, 88% 65%, 90% 40%, 92% 55%, 94% 30%, 96% 60%, 98% 45%, 100% 55%, 100% 100%); }
+
+        .layer-ruins-main { position: absolute; bottom: 30%; width: 100%; height: 55%; pointer-events: none; filter: drop-shadow(0 -5px 15px rgba(102, 252, 241, 0.05)); }
+        .tower { position: absolute; bottom: 0; background: var(--ruins-main); }
+        .t-main-1 { left: 18%; width: 10%; height: 75%; clip-path: polygon(10% 100%, 10% 40%, 30% 35%, 30% 20%, 50% 10%, 70% 20%, 70% 35%, 90% 35%, 90% 100%); }
+        .t-main-2 { left: 26%; width: 6%; height: 55%; clip-path: polygon(0 100%, 10% 30%, 50% 10%, 90% 30%, 100% 100%); }
+        .t-main-3 { right: 20%; width: 8%; height: 85%; clip-path: polygon(10% 100%, 10% 50%, 30% 45%, 30% 30%, 50% 10%, 70% 30%, 70% 45%, 90% 50%, 90% 100%); }
+        .t-main-4 { right: 26%; width: 7%; height: 60%; clip-path: polygon(0 100%, 20% 40%, 50% 20%, 80% 40%, 100% 100%); }
+        .t-float { left: 14%; bottom: 65%; width: 5%; height: 12%; background: var(--ruins-main); clip-path: polygon(10% 0, 90% 0, 100% 40%, 50% 100%, 0 40%); animation: floatRuins 5s infinite alternate ease-in-out; }
+
+        .magic-light { position: absolute; width: 6px; height: 6px; background: #fff; border-radius: 50%; box-shadow: 0 0 20px 8px var(--primary), 0 0 40px 15px rgba(102, 252, 241, 0.4); animation: pulseLight 3s infinite alternate; }
+        .ml-1 { left: 48%; top: 7%; } .ml-2 { left: 47%; top: -15%; } .ml-3 { left: 47%; top: 7%; } .ml-4 { left: 47%; top: 15%; }
+
+        .layer-lake { position: absolute; bottom: 0; width: 100%; height: 32%; background: linear-gradient(to bottom, var(--lake-top) 0%, var(--lake-mid) 40%, var(--lake-bot) 100%); box-shadow: inset 0 30px 40px rgba(102, 252, 241, 0.1); border-top: 1px solid rgba(102, 252, 241, 0.4); overflow: hidden; }
+        .lake-ripples { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, transparent, transparent 4px, rgba(102, 252, 241, 0.05) 5px, transparent 8px); opacity: 0.7; animation: waterMove 12s linear infinite; }
+        .lake-horizon-glow { position: absolute; top: 0; width: 100%; height: 10%; background: linear-gradient(to bottom, rgba(102, 252, 241, 0.3) 0%, transparent 100%); }
+        .lake-reflection { position: absolute; top: 0; width: 6%; height: 90%; background: linear-gradient(to bottom, rgba(102, 252, 241, 0.7) 0%, rgba(102, 252, 241, 0.2) 30%, transparent 100%); filter: blur(10px); opacity: 0.8; animation: pulseLight 4s infinite alternate; }
+        .lr-1 { left: 20%; width: 12%; } .lr-2 { left: 75%; width: 10%; }
+
+        .layer-forest-mid { position: absolute; bottom: 20%; width: 100%; height: 15%; pointer-events: none; background: var(--forest-mid); clip-path: polygon(0 100%, 0 50%, 5% 40%, 10% 70%, 15% 30%, 20% 60%, 25% 100%, 75% 100%, 80% 50%, 85% 25%, 90% 60%, 95% 35%, 100% 50%, 100% 100%); }
+
+        .wisps-container { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+        .wisp { position: absolute; width: 4px; height: 4px; background: #fff; border-radius: 50%; box-shadow: 0 0 12px 4px var(--primary); opacity: 0; animation: floatWisp linear infinite; }
+        .w-1 { left: 10%; bottom: 15%; animation-duration: 9s; animation-delay: 1s; transform: scale(1.2); } .w-2 { left: 25%; bottom: 25%; animation-duration: 12s; animation-delay: 5s; transform: scale(1.5); } .w-3 { left: 45%; bottom: 10%; animation-duration: 10s; animation-delay: 0s; transform: scale(0.8); } .w-4 { left: 70%; bottom: 20%; animation-duration: 14s; animation-delay: 4s; transform: scale(1.3); } .w-5 { left: 85%; bottom: 12%; animation-duration: 11s; animation-delay: 2s; } .w-6 { left: 55%; bottom: 18%; animation-duration: 13s; animation-delay: 7s; }
+
+        .layer-forest-front { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+        .fg-tree-left { position: absolute; left: -2%; top: -5%; width: 25%; height: 110%; background: var(--forest-front); clip-path: polygon(0 0, 100% 0, 85% 10%, 95% 20%, 70% 30%, 90% 45%, 65% 60%, 85% 75%, 50% 90%, 70% 100%, 0 100%); filter: drop-shadow(5px 0 20px rgba(0,0,0,0.95)); }
+        .fg-tree-right { position: absolute; right: -2%; top: -5%; width: 25%; height: 110%; background: var(--forest-front); clip-path: polygon(100% 0, 0 0, 15% 15%, 5% 25%, 30% 40%, 10% 55%, 35% 70%, 15% 85%, 50% 100%, 100% 100%); filter: drop-shadow(-5px 0 20px rgba(0,0,0,0.95)); }
+        .fg-vines-top { position: absolute; top: 0; left: 0; width: 100%; height: 20%; background: var(--forest-front); clip-path: polygon(0 0, 100% 0, 100% 40%, 90% 80%, 85% 30%, 75% 90%, 70% 40%, 60% 100%, 55% 30%, 45% 85%, 40% 20%, 30% 95%, 25% 40%, 15% 70%, 10% 20%, 0 60%); filter: drop-shadow(0 5px 20px rgba(0,0,0,0.95)); }
+
+        @keyframes floatRuins { 0% { transform: translateY(0); } 100% { transform: translateY(-20px); } }
+        @keyframes pulseLight { 0% { opacity: 0.5; transform: scale(0.85); } 100% { opacity: 1; transform: scale(1.15); } }
+        @keyframes waterMove { 0% { background-position: 0 0; } 100% { background-position: 0 20px; } }
+        @keyframes floatWisp { 0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; } 20% { opacity: 0.9; } 80% { opacity: 0.9; } 100% { transform: translateY(-70vh) translateX(40px) scale(0.5); opacity: 0; } }
+        @keyframes twinkle { 0% { opacity: 0.3; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1.2); } }
+
+
+        /* =====================================================================
+           UI, MENUS E BOTÕES 
+           ===================================================================== */
+        .menu-container { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; animation: fadeMenuIn 1.5s ease-out; }
+        .menu-scale-wrapper { display: flex; flex-direction: column; align-items: center; transform: scale(1); transition: transform 0.3s; }
+        @media (max-height: 500px) { .menu-scale-wrapper { transform: scale(0.85); } }
+        @media (max-height: 400px) { .menu-scale-wrapper { transform: scale(0.7); } }
+        @media (max-height: 320px) { .menu-scale-wrapper { transform: scale(0.6); } }
+        @keyframes fadeMenuIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .title-wrapper { display: flex; flex-direction: column; align-items: center; margin-bottom: 30px; }
+        .top-crystal-ornament { display: flex; align-items: center; gap: 15px; width: 100%; justify-content: center; margin-bottom: 5px; filter: drop-shadow(0 0 12px var(--primary)); }
+        .top-crystal-ornament::before, .top-crystal-ornament::after { content: ''; height: 1px; width: clamp(80px, 20vw, 200px); background: linear-gradient(90deg, transparent, var(--primary), transparent); }
+        .crystal-top { width: 14px; height: 26px; background: #fff; clip-path: polygon(50% 0%, 100% 30%, 100% 70%, 50% 100%, 0% 70%, 0% 30%); }
+        .game-title { font-family: var(--font-title); font-size: clamp(35px, 7vw, 75px); margin: 5px 0; letter-spacing: 12px; color: #ffffff; text-align: center; font-weight: 900; text-transform: uppercase; text-shadow: 0 0 15px rgba(102, 252, 241, 0.8), 0 0 35px rgba(102, 252, 241, 0.4); }
+        .subtitle-ornament { display: flex; align-items: center; gap: 10px; justify-content: center; }
+        .subtitle-ornament::before, .subtitle-ornament::after { content: ''; width: 40px; height: 1px; background: var(--primary-dim); }
+        .subtitle { color: var(--primary); font-weight: 600; letter-spacing: 6px; font-size: clamp(9px, 1.2vw, 13px); text-transform: uppercase; }
+        .small-diamond-wrapper { filter: drop-shadow(0 0 5px var(--primary)); }
+        .small-diamond { width: 6px; height: 6px; background: var(--primary); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
+
+        .buttons-container { display: flex; flex-direction: column; gap: 15px; align-items: center; margin-top: 10px; }
+        .btn-menu { position: relative; width: clamp(260px, 45vw, 380px); height: 48px; cursor: pointer; pointer-events: auto; touch-action: manipulation; display: flex; justify-content: center; align-items: center; transition: transform 0.15s ease, filter 0.15s ease; }
+        .btn-border { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(102, 252, 241, 0.7), rgba(102, 252, 241, 0.2)); clip-path: polygon(15px 0, calc(100% - 15px) 0, 100% 15px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0 calc(100% - 15px), 0 15px); transition: background 0.3s ease; }
+        .btn-inner { position: absolute; inset: 1px; background: #040d1f; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px); display: flex; justify-content: center; align-items: center; transition: background 0.3s ease; }
+        .btn-menu span { color: var(--white); font-family: var(--font-main); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 5px; text-shadow: 0 0 8px rgba(102, 252, 241, 0.5); z-index: 2; transition: text-shadow 0.3s ease; }
+        .btn-diamond-wrapper { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; filter: drop-shadow(0 0 5px var(--primary)); transition: filter 0.3s ease; }
+        .btn-diamond-wrapper.left { left: -6px; } .btn-diamond-wrapper.right { right: -6px; }
+        .btn-diamond { width: 12px; height: 12px; background: #030814; border: 1px solid var(--primary); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); transition: background 0.3s ease; }
+        .btn-connector { width: 6px; height: 6px; background: var(--primary); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); margin: -5px 0; z-index: 5; filter: drop-shadow(0 0 6px var(--primary)); }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn-menu:hover { filter: brightness(1.3); transform: scale(1.02); }
+            .btn-menu:hover .btn-border { background: linear-gradient(180deg, #fff, var(--primary)); }
+            .btn-menu:hover .btn-inner { background: #081a38; }
+            .btn-menu:hover .btn-diamond-wrapper { filter: drop-shadow(0 0 10px var(--primary)); }
+            .btn-menu:hover .btn-diamond { background: var(--primary); }
+            .btn-menu:hover span { text-shadow: 0 0 15px var(--primary), 0 0 5px #fff; }
+        }
+        .btn-menu.btn-pressed { filter: brightness(1.4); transform: scale(0.98); }
+        .btn-menu.btn-pressed .btn-border { background: linear-gradient(180deg, #fff, var(--primary)); }
+        .btn-menu.btn-pressed .btn-inner { background: #0a224a; }
+        .btn-menu.btn-pressed .btn-diamond { background: var(--primary); }
+        .btn-menu.btn-pressed span { text-shadow: 0 0 15px var(--primary), 0 0 5px #fff; color: #fff; }
+
+        .bottom-crystal { margin-top: 30px; display: flex; align-items: center; gap: 20px; width: 100%; justify-content: center; filter: drop-shadow(0 0 20px var(--primary-glow)); }
+        .crystal-line { width: clamp(50px, 15vw, 150px); height: 1px; background: linear-gradient(90deg, transparent, var(--primary), transparent); }
+        .crystal-bottom-shape { width: 26px; height: 45px; background: linear-gradient(135deg, #fff 0%, var(--primary) 50%, #004444 100%); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
+
+        /* --- TELA DE SAVES E SUB-MENUS --- */
+        #save-slots-container { display: flex; flex-direction: column; gap: 15px; width: 100%; max-width: 400px; }
+        .save-slot { position: relative; width: 100%; height: 70px; background: rgba(4, 13, 31, 0.8); border: 1px solid rgba(102, 252, 241, 0.3); border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; overflow: hidden; pointer-events: auto; }
+        .save-slot::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(102, 252, 241, 0.1), transparent); transform: translateX(-100%); transition: transform 0.4s ease; pointer-events: none; }
+        @media (hover: hover) and (pointer: fine) { .save-slot:hover { border-color: var(--primary); transform: scale(1.02); box-shadow: 0 0 15px rgba(102, 252, 241, 0.2); background: rgba(10, 34, 74, 0.9); } .save-slot:hover::before { transform: translateX(100%); } }
+        .save-slot.btn-pressed { transform: scale(0.98); border-color: #fff; box-shadow: 0 0 20px var(--primary); }
+        .slot-new { font-family: var(--font-title); color: rgba(102, 252, 241, 0.6); font-size: 16px; letter-spacing: 3px; font-weight: bold; transition: color 0.3s; pointer-events: none; }
+        .save-slot:hover .slot-new { color: #fff; text-shadow: 0 0 10px var(--primary); }
+        .has-save { justify-content: space-between; padding: 0 20px; box-sizing: border-box; }
+        .slot-info { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; pointer-events: none; }
+        .slot-title { font-family: var(--font-main); color: #fff; font-size: 15px; font-weight: 600; letter-spacing: 1px; text-shadow: 0 0 5px rgba(102, 252, 241, 0.5); }
+        .slot-time { font-family: var(--font-main); color: rgba(255, 255, 255, 0.5); font-size: 11px; letter-spacing: 1px; }
+        .btn-delete { font-size: 14px; color: rgba(237, 37, 78, 0.6); padding: 8px 10px; border-radius: 4px; background: rgba(0,0,0,0.5); transition: all 0.2s; z-index: 10; border: 1px solid transparent; }
+        .btn-delete:hover { color: #fff; background: rgba(237, 37, 78, 0.8); border-color: var(--danger); box-shadow: 0 0 10px var(--danger); transform: scale(1.1); }
+
+        /* --- UI IN GAME E BARRAS --- */
+        #fps-counter { position: absolute; top: 5px; right: 5px; color: #00FF00; font-size: 14px; font-family: monospace; font-weight: bold; pointer-events: none; z-index: 300; text-shadow: 1px 1px 2px #000; }
+        #coords-counter { position: absolute; top: 25px; right: 5px; color: #00FFFF; font-size: 14px; font-family: monospace; font-weight: bold; pointer-events: none; z-index: 300; text-shadow: 1px 1px 2px #000; }
+        
+        #hud { position: absolute; top: 15px; left: 15px; display: none; z-index: 120; gap: 10px; align-items: center; transition: opacity 0.5s ease; }
+        #hud.visible { display: flex; animation: fadeIn 1s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+        
+        #core-wrapper { position: relative; display: flex; flex-direction: column; align-items: center; z-index: 10; }
+        .core-container { width: 32px; height: 32px; border-radius: 50%; background: rgba(5, 5, 5, 0.6); border: 2px solid rgba(102, 252, 241, 0.3); position: relative; overflow: hidden; box-shadow: 0 0 10px rgba(0,0,0,0.8); transition: border-color 0.4s ease, box-shadow 0.4s ease; }
+        .core-container.ready { border-color: var(--primary); box-shadow: 0 0 20px var(--primary), inset 0 0 10px rgba(102, 252, 241, 0.4); }
+        .core-fill { position: absolute; bottom: 0; left: 0; right: 0; background: radial-gradient(circle at top, #FFFFFF, var(--primary), #004444); transition: height 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); box-shadow: 0 -3px 10px rgba(102, 252, 241, 0.8); }
+        .core-glass { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.05) 30%, transparent 60%); z-index: 5; pointer-events: none; }
+        .core-grid { position: absolute; inset: 0; z-index: 2; opacity: 0.3; background-image: linear-gradient(transparent 2px, rgba(0,0,0,0.8) 2px), linear-gradient(90deg, transparent 2px, rgba(0,0,0,0.8) 2px); background-size: 3px 3px; pointer-events: none; }
+
+        .bars-wrapper { display: flex; flex-direction: column; gap: 5px; width: 90px; position: relative; }
+        .hud-label { display: none; } 
+        .bar-container { width: 100%; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.15); height: 6px; border-radius: 3px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+        .bar-fill-hp { height: 100%; width: 100%; background: linear-gradient(90deg, #ED254E, #ff5e7e); border-radius: 4px; transition: width 0.1s, background-color 0.3s; box-shadow: 0 0 8px rgba(237, 37, 78, 0.8); }
+        .bar-fill-stamina { height: 100%; width: 100%; background: linear-gradient(90deg, #008888, var(--primary)); border-radius: 4px; transition: width 0.1s, background-color 0.3s; box-shadow: 0 0 8px rgba(102, 252, 241, 0.8); }
+        .stamina-low { background: linear-gradient(90deg, #8B0000, var(--danger)) !important; box-shadow: 0 0 10px rgba(237, 37, 78, 0.8) !important; animation: pulseLowStamina 0.5s infinite alternate; }
+        @keyframes pulseLowStamina { from { opacity: 0.6; } to { opacity: 1; } }
+        
+        .regen-text { position: absolute; bottom: -12px; left: 0; color: #FFF; font-size: 7px; font-weight: bold; letter-spacing: 1px; text-shadow: 0 0 5px #FFF; animation: pulseText 1s infinite alternate; }
+        .regen-text.toxic-warn { color: var(--toxic); text-shadow: 0 0 5px var(--toxic); }
+        @keyframes pulseText { from { opacity: 0.4; } to { opacity: 1; } }
+
+        /* =====================================================================
+           ESTILOS DO STATUS, CRISTAIS E CHAVE
+           ===================================================================== */
+        #btn-stats {
+            width: 25px; height: 25px; background: rgba(5,10,20,0.85);
+            border: 2px solid var(--primary); border-radius: 3px;
+            position: relative; cursor: pointer; pointer-events: auto;
+            box-shadow: 0 0 10px rgba(102, 252, 241, 0.3);
+            transition: all 0.2s; display: flex; justify-content: center; align-items: center;
+            flex-shrink: 0; image-rendering: pixelated;
+        }
+        #btn-stats:hover { background: rgba(10,34,74,0.9); box-shadow: 0 0 15px var(--primary); transform: scale(1.05); }
+        #btn-stats.btn-pressed { transform: scale(0.95); background: var(--primary); }
+        
+        .chip-icon { width: 10px; height: 10px; background: transparent; border: 2px solid var(--primary); position: relative; }
+        .chip-icon::after { content: ''; position: absolute; top: 1px; left: 1px; right: 1px; bottom: 1px; background: var(--primary); box-shadow: 0 0 3px var(--primary); }
+        .chip-lines { position: absolute; inset: -4px; border-top: 2px dashed var(--primary); border-bottom: 2px dashed var(--primary); opacity: 0.6; }
+
+        /* Cristal Minimalista */
+        #crystal-ui {
+            display: flex; align-items: center; gap: 8px; margin-left: 10px;
+            background: transparent; border: none; padding: 0; box-shadow: none;
+        }
+        .crystal-icon {
+            width: 12px; height: 16px; background: #FFFFFF;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6));
+        }
+        #crystal-count {
+            color: #FFFFFF; font-weight: bold; font-family: monospace; font-size: 16px;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.4);
+        }
+
+        /* --- UI DA CHAVE (NOVO) --- */
+        #key-ui {
+            display: none; align-items: center; gap: 8px; margin-left: 10px;
+        }
+        .key-icon-wrapper {
+            position: relative; width: 22px; height: 12px;
+            filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.6));
+        }
+        .key-head {
+            position: absolute; left: 0; top: 0; width: 12px; height: 12px;
+            border: 2px solid #FFD700; border-radius: 50%; box-sizing: border-box;
+        }
+        .key-body {
+            position: absolute; left: 12px; top: 4px; width: 10px; height: 4px;
+            background: #FFD700;
+        }
+        .key-teeth {
+            position: absolute; left: 16px; top: 8px; width: 2px; height: 4px;
+            background: #FFD700; box-shadow: 4px 0 0 #FFD700;
+        }
+        #key-count {
+            color: #FFD700; font-weight: bold; font-family: monospace; font-size: 16px;
+            text-shadow: 0 0 5px rgba(215, 180, 0, 0.4);
+        }
+
+        /* Tela Modal de Estatísticas */
+        #screen-stats {
+            position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+            background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 9999; pointer-events: auto;
+        }
+        .stats-window {
+            width: 90%; max-width: 380px; background: rgba(3, 8, 20, 0.95);
+            border: 2px solid var(--primary); border-radius: 2px;
+            box-shadow: 0 0 30px rgba(102, 252, 241, 0.2), inset 0 0 20px rgba(102, 252, 241, 0.1);
+            padding: 25px; position: relative; animation: panelOpen 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes panelOpen { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+        
+        .stats-header {
+            font-family: var(--font-title); color: #fff; font-size: 22px; text-align: center;
+            letter-spacing: 4px; border-bottom: 2px solid var(--primary); padding-bottom: 12px;
+            margin-bottom: 25px; text-shadow: 0 0 10px var(--primary); position: relative;
+        }
+        .stats-header::before {
+            content:''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px;
+            background: repeating-linear-gradient(90deg, transparent 0, transparent 5px, var(--dark) 5px, var(--dark) 10px);
+        }
+
+        .btn-close-stats {
+            position: absolute; top: 12px; right: 15px; color: var(--danger);
+            font-family: var(--font-title); font-size: 24px; font-weight: bold; cursor: pointer;
+            transition: all 0.2s; text-shadow: 0 0 5px var(--danger); line-height: 1;
+        }
+        .btn-close-stats:hover { color: #fff; transform: scale(1.1); text-shadow: 0 0 10px var(--danger); }
+        .btn-close-stats.btn-pressed { transform: scale(0.9); }
+
+        .stat-row { display: flex; align-items: center; margin-bottom: 14px; font-family: var(--font-main); }
+        .stat-label { width: 110px; color: rgba(255,255,255,0.8); font-size: 11px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; }
+        .stat-val-text { width: 45px; text-align: right; color: #fff; font-size: 13px; font-weight: bold; font-family: monospace; }
+        .stat-bar-bg { flex: 1; height: 14px; background: #050a14; border: 1px solid rgba(255,255,255,0.2); margin: 0 12px; position: relative; overflow: hidden; }
+        .stat-bar-fill { height: 100%; transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); position: relative; width: 0%; }
+        .stat-bar-fill::after { content:''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(0,0,0,0.4) 3px, rgba(0,0,0,0.4) 6px); }
+
+        .fill-hp { background: var(--danger); box-shadow: 0 0 10px var(--danger); }
+        .fill-st { background: #00ffcc; box-shadow: 0 0 10px #00ffcc; }
+        .fill-en { background: var(--primary); box-shadow: 0 0 10px var(--primary); }
+        .fill-str { background: #ffaa00; box-shadow: 0 0 10px #ffaa00; }
+        .fill-def { background: #0088ff; box-shadow: 0 0 10px #0088ff; }
+        .fill-spd { background: #cc00ff; box-shadow: 0 0 10px #cc00ff; }
+
+        /* --- CONTROLES E BOTÕES DO JOGO --- */
+        #controls { position: absolute; bottom: 20px; left: 0; right: 0; width: 100%; display: none; justify-content: space-between; padding: 0 40px; box-sizing: border-box; z-index: 120; pointer-events: none; }
+        #controls.visible { display: flex; animation: fadeIn 1s; }
+        .ctrl-group { display: flex; gap: 15px; pointer-events: auto; align-items: center; }
+        
+        .btn-dir { width: 100px; height: 65px; background: rgba(0, 0, 0, 0.1); border: 1px solid rgba(102, 252, 241, 0.15); border-radius: 12px; display: flex; justify-content: center; align-items: center; color: rgba(102, 252, 241, 0.6); font-size: 28px; touch-action: none; transition: all 0.1s ease-out; cursor: pointer; }
+        .btn-action { width: 65px; height: 65px; background: rgba(0, 0, 0, 0.1); border: 1px solid rgba(102, 252, 241, 0.15); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: rgba(102, 252, 241, 0.6); font-size: 26px; touch-action: none; transition: all 0.1s ease-out; cursor: pointer; }
+        #ctrl-heal { border-color: rgba(255, 255, 255, 0.15); color: rgba(255, 255, 255, 0.6); }
+        #ctrl-attack { border-color: rgba(237, 37, 78, 0.15); color: rgba(237, 37, 78, 0.6); }
+        
+        /* NOVO BOTÃO DESCER (DEV MODE) */
+        #ctrl-down { border-color: rgba(255, 215, 0, 0.3); color: rgba(255, 215, 0, 0.6); }
+        #ctrl-down.btn-pressed { background: rgba(255, 215, 0, 0.15) !important; border-color: #FFD700 !important; color: #FFD700 !important; transform: scale(0.9) !important; }
+
+        .btn-dir.btn-pressed, .btn-action.btn-pressed { background: rgba(102, 252, 241, 0.15) !important; border-color: rgba(102, 252, 241, 0.5) !important; color: rgba(102, 252, 241, 1) !important; transform: scale(0.9) !important; }
+        #ctrl-heal.btn-pressed { background: rgba(255, 255, 255, 0.15) !important; border-color: rgba(255, 255, 255, 0.5) !important; color: rgba(255, 255, 255, 1) !important; }
+        #ctrl-attack.btn-pressed { background: rgba(237, 37, 78, 0.15) !important; border-color: rgba(237, 37, 78, 0.5) !important; color: rgba(237, 37, 78, 1) !important; }
+
+        .btn-pause-ingame { position: absolute; top: 15px; right: 30px; width: 45px; height: 45px; background: rgba(0, 0, 0, 0.1); border-radius: 8px; font-size: 20px; z-index: 125; display: flex; justify-content: center; align-items: center; color: rgba(255, 255, 255, 0.6); cursor: pointer; pointer-events: auto; border: 1px solid rgba(255,255,255,0.15); transition: all 0.15s ease-out; touch-action: none; }
+        .btn-pause-ingame.btn-pressed { background: rgba(255, 255, 255, 0.15) !important; border-color: rgba(255, 255, 255, 0.5) !important; color: rgba(255, 255, 255, 1) !important; transform: scale(0.9) !important; }
+        .btn-pause-ingame:not(.hidden) { animation: fadeIn 1s; }
+
+        #msg-overlay { position: absolute; top: 30%; width: 100%; text-align: center; font-size: clamp(20px, 4vw, 30px); font-family: var(--font-title); color: #fff; text-shadow: 0 0 20px var(--primary); display: none; z-index: 115; font-weight: bold; letter-spacing: 4px; }
+
+        #btn-interact { position: absolute; z-index: 200; display: none; transform: translate(-50%, -50%); width: auto; padding: 5px 10px; font-size: 8px; min-width: 55px; color: transparent; font-weight: bold; font-family: var(--font-main); text-align: center; text-transform: uppercase; letter-spacing: 1.5px; pointer-events: auto; transition: all 0.15s ease-out; touch-action: manipulation; background: transparent; border: 1px solid transparent; box-shadow: none; opacity: 1; clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%); }
+        @media (hover: hover) and (pointer: fine) { #btn-interact:hover { background: transparent; box-shadow: none; } }
+        #btn-interact.btn-pressed { transform: translate(-50%, -50%) scale(0.85) !important; background: transparent !important; border-color: transparent !important; color: transparent !important; box-shadow: none !important; }
+
+        #intro-layer { position: absolute; inset: 0; z-index: 150; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 30px; box-sizing: border-box; }
+        #intro-layer.hidden { display: none !important; }
+        #intro-subtitle { width: 100%; text-align: center; font-size: clamp(16px, 2.5vw, 22px); font-family: var(--font-main); color: #fff; font-weight: 500; letter-spacing: 1px; text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 0px 4px 10px rgba(0,0,0,0.9); opacity: 0; transition: opacity 0.5s ease-in-out; margin-top: auto; margin-bottom: 30px; }
+        #btn-skip-intro { align-self: flex-end; padding: 8px 16px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.3); color: #aaa; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-family: var(--font-main); cursor: pointer; pointer-events: auto; transition: all 0.2s; border-radius: 2px; }
+        #btn-skip-intro:hover { background: rgba(255,255,255,0.1); color: #fff; border-color: #fff; }
+        /* ===== SPLASH FADE-IN ===== */
+        #splash-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 99999;
+            pointer-events: none;
+            animation: splashFadeOut 3s ease-in forwards;
+        }
+        @keyframes splashFadeOut {
+            0%, 55% { opacity: 1; }
+            100%     { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+<div id="splash-screen"></div>
+
+<div id="rotate-overlay">
+    <div class="rotate-icon">📱🔄</div>
+    <div class="rotate-text">GIRE SEU DISPOSITIVO<br>Para jogar, use a tela na horizontal.</div>
+</div>
+
+<div id="ui-layer">
+    <!-- TELA PRINCIPAL -->
+    <div id="screen-main" class="screen">
+        <div class="cinematic-bg">
+            <div class="bg-stars-layer stars-1"></div>
+            <div class="bg-stars-layer stars-2"></div>
+            <div class="bg-stars-layer stars-3"></div>
+            <div class="bg-moon-massive"></div>
+            <div class="layer-mountains-back"></div>
+            <div class="layer-mountains-mid"></div>
+            <div class="layer-ruins-far">
+                <div class="rf-1"></div><div class="rf-2"></div><div class="rf-3"></div>
+            </div>
+            <div class="layer-forest-back"></div>
+            <div class="layer-lake">
+                <div class="lake-horizon-glow"></div><div class="lake-ripples"></div>
+                <div class="lake-reflection lr-1"></div><div class="lake-reflection lr-2"></div>
+            </div>
+            <div class="layer-ruins-main">
+                <div class="tower t-main-1"><div class="magic-light ml-1"></div></div>
+                <div class="tower t-main-2"></div>
+                <div class="tower t-float"><div class="magic-light ml-2"></div></div>
+                <div class="tower t-main-3"><div class="magic-light ml-3"></div></div>
+                <div class="tower t-main-4"><div class="magic-light ml-4"></div></div>
+            </div>
+            <div class="layer-forest-mid"></div>
+            <div class="wisps-container">
+                <div class="wisp w-1"></div><div class="wisp w-2"></div><div class="wisp w-3"></div>
+                <div class="wisp w-4"></div><div class="wisp w-5"></div><div class="wisp w-6"></div>
+            </div>
+            <div class="layer-forest-front">
+                <div class="fg-tree-left"></div><div class="fg-tree-right"></div><div class="fg-vines-top"></div>
+            </div>
+        </div>
+
+        <div class="menu-container">
+            <div class="menu-scale-wrapper">
+                <div class="title-wrapper">
+                    <div class="top-crystal-ornament"><div class="crystal-top"></div></div>
+                    <h1 class="game-title">Aether Blade</h1>
+                    <div class="subtitle-ornament">
+                        <div class="small-diamond-wrapper"><div class="small-diamond"></div></div>
+                        <div class="subtitle">Moonlord Games</div>
+                        <div class="small-diamond-wrapper"><div class="small-diamond"></div></div>
+                    </div>
+                </div>
+                <div class="buttons-container">
+                    <div class="btn-menu" id="btn-start"><div class="btn-border"></div><div class="btn-inner"><span>Iniciar</span></div><div class="btn-diamond-wrapper left"><div class="btn-diamond"></div></div><div class="btn-diamond-wrapper right"><div class="btn-diamond"></div></div></div>
+                    <div class="btn-connector"></div>
+                    <div class="btn-menu" id="btn-stages"><div class="btn-border"></div><div class="btn-inner"><span>Fases</span></div><div class="btn-diamond-wrapper left"><div class="btn-diamond"></div></div><div class="btn-diamond-wrapper right"><div class="btn-diamond"></div></div></div>
+                    <div class="btn-connector"></div>
+                    <div class="btn-menu" id="btn-settings"><div class="btn-border"></div><div class="btn-inner"><span>Configurações</span></div><div class="btn-diamond-wrapper left"><div class="btn-diamond"></div></div><div class="btn-diamond-wrapper right"><div class="btn-diamond"></div></div></div>
+                </div>
+                <div class="bottom-crystal"><div class="crystal-line"></div><div class="crystal-bottom-shape"></div><div class="crystal-line"></div></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- TELA DE SAVES -->
+    <div id="screen-saves" class="screen screen-bg-sub hidden">
+        <div class="menu-scale-wrapper">
+            <div class="title-wrapper" style="margin-bottom: 20px;">
+                <div class="top-crystal-ornament"><div class="crystal-top"></div></div>
+                <h1 class="game-title" style="font-size: clamp(25px, 5vw, 50px);">Perfis</h1>
+            </div>
+            <div id="save-slots-container"></div>
+            <div class="buttons-container" style="margin-top: 30px;">
+                <div class="btn-menu" id="btn-saves-back"><div class="btn-border"></div><div class="btn-inner"><span>Voltar</span></div><div class="btn-diamond-wrapper left"><div class="btn-diamond"></div></div><div class="btn-diamond-wrapper right"><div class="btn-diamond"></div></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA CONFIGURAÇÕES -->
+    <div id="screen-settings" class="screen screen-bg-sub hidden">
+        <div class="menu-scale-wrapper">
+            <div class="title-wrapper" style="margin-bottom: 50px;">
+                <div class="top-crystal-ornament"><div class="crystal-top"></div></div>
+                <h1 class="game-title" style="font-size: clamp(30px, 6vw, 60px);">Configurações</h1>
+            </div>
+            <div class="buttons-container">
+                <div class="btn-menu" id="btn-settings-fps"><div class="btn-border"></div><div class="btn-inner"><span>Mostrar Dados: Não</span></div><div class="btn-diamond-wrapper left"><div class="btn-diamond"></div></div><div class="btn-diamond-wrapper right"><div class="btn-diamond"></div></div></div>
+                <div class="btn-connector" style="margin: 15px 0;"></div>
+                <div class="btn-menu" id="btn-settings-fullscreen"><div class="btn-border"></div><div class="btn-inner"><span>Tela Cheia: Sim</span></div><div class="btn-diamond-wrapper left"><div class="btn-diamond"></div></div><div class="btn-diamond-wrapper right"><div class="btn-diamond"></div></div></div>
+                <div class="btn-connector" style="margin: 15px 0;"></div>
+                
+                <!-- BOTÃO DEV MODE -->
+                <div class="btn-menu" id="btn-settings-devmode"><div class="btn-border"></div><div class="btn-inner"><span>Modo Dev: Não</span></div><div class="btn-diamond-wrapper left"><div class="btn-diamond"></div></div><div class="btn-diamond-wrapper right"><div class="btn-diamond"></div></div></div>
+                <div class="btn-connector" style="margin: 15px 0;"></div>
+                
+                <!-- O botão Voltar agora está garantido por último -->
+                <div class="btn-menu" id="btn-settings-back"><div class="btn-border"></div><div class="btn-inner"><span>Voltar</span></div><div class="btn-diamond-wrapper left"><div class="btn-diamond"></div></div><div class="btn-diamond-wrapper right"><div class="btn-diamond"></div></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA FASES -->
+    <div id="screen-stages" class="screen screen-bg-sub hidden">
+        <div class="menu-scale-wrapper">
+            <div class="title-wrapper" style="margin-bottom: 50px;">
+                <div class="top-crystal-ornament"><div class="crystal-top"></div></div>
+                <h1 class="game-title" style="font-size: clamp(30px, 6vw, 60px);">Mapas</h1>
+            </div>
+            <div class="buttons-container">
+                <div class="btn-menu" id="btn-fase1"><div class="btn-border"></div><div class="btn-inner"><span>Fase 1 - O Acidente</span></div><div class="btn-diamond-wrapper left"><div class="btn-diamond"></div></div><div class="btn-diamond-wrapper right"><div class="btn-diamond"></div></div></div>
+                <div class="btn-connector" style="margin: 15px 0;"></div>
+                <div class="btn-menu" id="btn-fase2"><div class="btn-border"></div><div class="btn-inner"><span>Fase 2 - O Fosso Profundo</span></div><div class="btn-diamond-wrapper left"><div class="btn-diamond"></div></div><div class="btn-diamond-wrapper right"><div class="btn-diamond"></div></div></div>
+                <div class="btn-connector" style="margin: 15px 0;"></div>
+                <div class="btn-menu" id="btn-back"><div class="btn-border"></div><div class="btn-inner"><span>Voltar</span></div><div class="btn-diamond-wrapper left"><div class="btn-diamond"></div></div><div class="btn-diamond-wrapper right"><div class="btn-diamond"></div></div></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- TELA PAUSE -->
+    <div id="screen-pause" class="screen screen-bg-sub hidden">
+        <div class="menu-scale-wrapper">
+            <div class="title-wrapper" style="margin-bottom: 50px;">
+                <div class="top-crystal-ornament"><div class="crystal-top"></div></div>
+                <h1 class="game-title" style="font-size: clamp(30px, 6vw, 60px);">Pausado</h1>
+            </div>
+            <div class="buttons-container">
+                <div class="btn-menu" id="btn-resume"><div class="btn-border"></div><div class="btn-inner"><span>Continuar</span></div><div class="btn-diamond-wrapper left"><div class="btn-diamond"></div></div><div class="btn-diamond-wrapper right"><div class="btn-diamond"></div></div></div>
+                <div class="btn-connector"></div>
+                <div class="btn-menu" id="btn-toggle-fps"><div class="btn-border"></div><div class="btn-inner"><span>Mostrar Dados: Não</span></div><div class="btn-diamond-wrapper left"><div class="btn-diamond"></div></div><div class="btn-diamond-wrapper right"><div class="btn-diamond"></div></div></div>
+                <div class="btn-connector"></div>
+                <div class="btn-menu" id="btn-toggle-fullscreen"><div class="btn-border"></div><div class="btn-inner"><span>Tela Cheia: Sim</span></div><div class="btn-diamond-wrapper left"><div class="btn-diamond"></div></div><div class="btn-diamond-wrapper right"><div class="btn-diamond"></div></div></div>
+                <div class="btn-connector"></div>
+                <!-- BOTÃO DEV MODE -->
+                <div class="btn-menu" id="btn-toggle-devmode"><div class="btn-border"></div><div class="btn-inner"><span>Modo Dev: Não</span></div><div class="btn-diamond-wrapper left"><div class="btn-diamond"></div></div><div class="btn-diamond-wrapper right"><div class="btn-diamond"></div></div></div>
+                <div class="btn-connector"></div>
+                <!-- O botão Voltar para o menu principal -->
+                <div class="btn-menu" id="btn-quit"><div class="btn-border"></div><div class="btn-inner"><span>Menu Principal</span></div><div class="btn-diamond-wrapper left"><div class="btn-diamond"></div></div><div class="btn-diamond-wrapper right"><div class="btn-diamond"></div></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CONFIRMAÇÃO DE DELETE -->
+    <div id="modal-delete" class="screen hidden" style="z-index: 9999; background: rgba(0,0,0,0.85); backdrop-filter: blur(5px);">
+        <div style="background: #030814; border: 1px solid var(--danger); border-radius: 4px; padding: 30px; display: flex; flex-direction: column; align-items: center; box-shadow: 0 0 20px rgba(237,37,78,0.3);">
+            <h2 style="font-family: var(--font-title); font-size: 20px; color: #fff; margin: 0 0 10px 0; letter-spacing: 2px; text-shadow: 0 0 10px var(--danger);">DELETAR PERFIL?</h2>
+            <p style="font-family: var(--font-main); color: rgba(255,255,255,0.7); font-size: 13px; margin: 0 0 25px 0; text-align: center;">Todo o progresso deste espaço será<br>perdido no vazio. Deseja continuar?</p>
+            <div style="display: flex; gap: 15px;">
+                <div class="btn-menu" id="btn-delete-cancel" style="width: 130px; height: 35px;"><div class="btn-border"></div><div class="btn-inner"><span>Cancelar</span></div></div>
+                <div class="btn-menu" id="btn-delete-confirm" style="width: 130px; height: 35px;"><div class="btn-border" style="background: linear-gradient(180deg, var(--danger), rgba(237,37,78,0.2));"></div><div class="btn-inner"><span>Deletar</span></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA MODAL DE ESTATÍSTICAS -->
+    <div id="screen-stats" class="hidden">
+        <div class="stats-window">
+            <div class="btn-close-stats" id="btn-close-stats">X</div>
+            <div class="stats-header">ESTATÍSTICAS</div>
+            <div class="stat-row">
+                <div class="stat-label">VIDA (HP)</div>
+                <div class="stat-bar-bg"><div class="stat-bar-fill fill-hp" id="stat-fill-hp"></div></div>
+                <div class="stat-val-text" id="stat-val-hp">0</div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-label">ESTAMINA</div>
+                <div class="stat-bar-bg"><div class="stat-bar-fill fill-st" id="stat-fill-st"></div></div>
+                <div class="stat-val-text" id="stat-val-st">0</div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-label">NÚCLEO</div>
+                <div class="stat-bar-bg"><div class="stat-bar-fill fill-en" id="stat-fill-en"></div></div>
+                <div class="stat-val-text" id="stat-val-en">0</div>
+            </div>
+            <div style="height: 1px; background: rgba(102, 252, 241, 0.2); margin: 20px 0;"></div>
+            <div class="stat-row">
+                <div class="stat-label">FORÇA</div>
+                <div class="stat-bar-bg"><div class="stat-bar-fill fill-str" id="stat-fill-str"></div></div>
+                <div class="stat-val-text" id="stat-val-str">0</div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-label">DEFESA</div>
+                <div class="stat-bar-bg"><div class="stat-bar-fill fill-def" id="stat-fill-def"></div></div>
+                <div class="stat-val-text" id="stat-val-def">0</div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-label">VELOCIDADE</div>
+                <div class="stat-bar-bg"><div class="stat-bar-fill fill-spd" id="stat-fill-spd"></div></div>
+                <div class="stat-val-text" id="stat-val-spd">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOSTRADORES DE FPS E COORDENADAS -->
+    <div id="fps-counter" class="hidden">FPS: 0</div>
+    <div id="coords-counter" class="hidden">X: 0 | Y: 0</div>
+    
+    <div id="hud">
+        <div id="core-wrapper">
+            <div class="core-container" id="core-container">
+                <div class="core-grid"></div>
+                <div class="core-fill" id="core-fill"></div>
+                <div class="core-glass"></div>
+            </div>
+        </div>
+        
+        <div class="bars-wrapper">
+            <div class="hud-label">VIDA (HP)</div>
+            <div class="bar-container"><div id="bar-hp" class="bar-fill-hp"></div></div>
+            <div class="bar-container"><div id="bar-stamina" class="bar-fill-stamina"></div></div>
+            <div id="text-regen" class="regen-text hidden">FOCANDO...</div>
+        </div>
+
+        <div id="btn-stats"><div class="chip-icon"><div class="chip-lines"></div></div></div>
+
+        <div id="crystal-ui">
+            <div class="crystal-icon"></div>
+            <span id="crystal-count">0</span>
+        </div>
+
+        <div id="key-ui">
+            <div class="key-icon-wrapper">
+                <div class="key-head"></div>
+                <div class="key-body"></div>
+                <div class="key-teeth"></div>
+            </div>
+            <span id="key-count">0</span>
+        </div>
+    </div>
+
+    <div class="btn-pause-ingame hidden" id="btn-pause">⏸</div>
+    <div id="btn-interact">ATIVAR</div>
+    <div id="msg-overlay">MISSÃO CUMPRIDA!</div>
+
+    <div id="controls">
+        <div class="ctrl-group">
+            <div class="btn-dir" id="ctrl-left">◀</div>
+            <div class="btn-dir" id="ctrl-right">▶</div>
+        </div>
+        <div class="ctrl-group">
+            <div class="btn-action" id="ctrl-heal">✚</div>
+            <div class="btn-action" id="ctrl-attack">⚡</div>
+            <!-- NOVO BOTÃO DE DESCER INVISÍVEL POR PADRÃO -->
+            <div class="btn-action" id="ctrl-down" style="display: none;">▼</div>
+            <div class="btn-action" id="ctrl-jump">▲</div>
+        </div>
+    </div>
+</div>
+
+<div id="intro-layer" class="hidden">
+    <div id="btn-skip-intro">PULAR >></div>
+    <div id="intro-subtitle"></div>
+</div>
+
+<canvas id="game-canvas"></canvas>
+
+<!-- ARQUIVOS NA ORDEM CORRETA (ITEMS ANTES DO MAIN) -->
+<script src="audio.js"></script>
+<script src="controls.js"></script>
+<script src="ui.js"></script>
+<script src="backgrounds.js"></script>
+<script src="cutscenes.js"></script>
+<script src="player.js"></script>
+<script src="enemies.js"></script>
+<script src="crystals.js"></script> 
+<script src="items.js"></script>
+<script src="worlds.js"></script>
+<script src="levels.js"></script>
+<script src="main.js"></script>
+<script>
+    // Remove splash screen after fade-in completes (3 seconds)
+    setTimeout(function() {
+        var splash = document.getElementById('splash-screen');
+        if (splash) splash.remove();
+    }, 3100);
+</script>
+
+</body>
+</html>
+
+```

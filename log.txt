@@ -1,0 +1,420 @@
+2026/04/20 22:42:37 --> JoiPlay--> 10 paths are cached.
+2026/04/20 22:42:37 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/20 22:42:37 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade(Copy)(Copy)/favicon.ico
+2026/04/21 06:32:30 --> JoiPlay--> 11 paths are cached.
+2026/04/21 06:32:30 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/21 06:32:30 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.3.0(Copy)de segurança/favicon.ico
+2026/04/21 09:56:30 --> JoiPlay--> 11 paths are cached.
+2026/04/21 09:56:30 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/21 09:56:30 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.3.0💻/favicon.ico
+2026/04/21 13:23:46 --> JoiPlay--> 11 paths are cached.
+2026/04/21 13:23:46 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/21 13:23:47 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.3.0💻/favicon.ico
+2026/04/21 14:07:51 --> JoiPlay--> 11 paths are cached.
+2026/04/21 14:07:51 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/21 14:07:51 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.3.0💻/favicon.ico
+2026/04/21 14:42:18 --> JoiPlay--> 11 paths are cached.
+2026/04/21 14:42:18 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/21 14:42:19 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.3.0💻/favicon.ico
+2026/04/21 20:02:14 --> JoiPlay--> 11 paths are cached.
+2026/04/21 20:02:14 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/21 20:02:14 --> JoiPlay--> File not found : /storage/emulated/0/1234Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/21 20:35:20 --> JoiPlay--> 11 paths are cached.
+2026/04/21 20:35:20 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/21 20:35:20 --> JoiPlay--> File not found : /storage/emulated/0/1234Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/21 20:48:27 --> JoiPlay--> 11 paths are cached.
+2026/04/21 20:48:28 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/21 20:48:28 --> JoiPlay--> File not found : /storage/emulated/0/1234Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/21 21:22:25 --> JoiPlay--> 11 paths are cached.
+2026/04/21 21:22:25 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/21 21:22:25 --> JoiPlay--> File not found : /storage/emulated/0/1234Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/21 21:29:27 --> JoiPlay--> 11 paths are cached.
+2026/04/21 21:29:27 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/21 21:29:28 --> JoiPlay--> File not found : /storage/emulated/0/1234Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/21 22:33:27 --> JoiPlay--> 11 paths are cached.
+2026/04/21 22:33:27 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/21 22:33:27 --> JoiPlay--> File not found : /storage/emulated/0/1234Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/22 08:31:03 --> JoiPlay--> 11 paths are cached.
+2026/04/22 08:31:03 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/22 08:31:04 --> JoiPlay--> File not found : /storage/emulated/0/1234Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/22 13:18:31 --> JoiPlay--> 11 paths are cached.
+2026/04/22 13:18:31 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/22 13:18:31 --> JoiPlay--> File not found : /storage/emulated/0/1234Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/22 14:13:09 --> JoiPlay--> 11 paths are cached.
+2026/04/22 14:13:10 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/22 14:13:10 --> JoiPlay--> File not found : /storage/emulated/0/1234Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/22 14:38:43 --> JoiPlay--> 11 paths are cached.
+2026/04/22 14:38:43 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/22 14:38:43 --> JoiPlay--> File not found : /storage/emulated/0/1234Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/23 07:11:43 --> JoiPlay--> 11 paths are cached.
+2026/04/23 07:11:44 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/23 07:11:44 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/23 11:41:24 --> JoiPlay--> 11 paths are cached.
+2026/04/23 11:41:24 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/23 11:41:25 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/23 18:52:16 --> JoiPlay--> 11 paths are cached.
+2026/04/23 18:52:16 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/23 18:52:17 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/23 19:41:41 --> JoiPlay--> 11 paths are cached.
+2026/04/23 19:41:41 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/23 19:41:41 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/23 19:52:13 --> JoiPlay--> 11 paths are cached.
+2026/04/23 19:52:13 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/23 19:52:14 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/23 20:36:21 --> JoiPlay--> 11 paths are cached.
+2026/04/23 20:36:21 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/23 20:36:21 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/23 21:47:21 --> JoiPlay--> 11 paths are cached.
+2026/04/23 21:47:22 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/23 21:47:22 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/23 23:07:46 --> JoiPlay--> 11 paths are cached.
+2026/04/23 23:07:46 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/23 23:07:46 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/23 23:26:02 --> JoiPlay--> 11 paths are cached.
+2026/04/23 23:26:02 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/23 23:26:02 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 06:47:49 --> JoiPlay--> 11 paths are cached.
+2026/04/24 06:47:49 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 06:47:49 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 11:01:54 --> JoiPlay--> 11 paths are cached.
+2026/04/24 11:01:54 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 11:01:54 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 11:11:34 --> JoiPlay--> 11 paths are cached.
+2026/04/24 11:11:34 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 11:11:34 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 11:28:53 --> JoiPlay--> 11 paths are cached.
+2026/04/24 11:28:53 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 11:28:53 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 15:32:08 --> JoiPlay--> 11 paths are cached.
+2026/04/24 15:32:08 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 15:32:09 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 15:49:04 --> JoiPlay--> 11 paths are cached.
+2026/04/24 15:49:04 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 15:49:04 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 17:53:46 --> JoiPlay--> 11 paths are cached.
+2026/04/24 17:53:46 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 17:53:47 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 18:00:10 --> JoiPlay--> 11 paths are cached.
+2026/04/24 18:00:10 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 18:00:11 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 20:29:50 --> JoiPlay--> 11 paths are cached.
+2026/04/24 20:29:50 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 20:29:50 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 20:40:11 --> JoiPlay--> 11 paths are cached.
+2026/04/24 20:40:11 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 20:40:11 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 20:48:27 --> JoiPlay--> 11 paths are cached.
+2026/04/24 20:48:27 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 20:48:27 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 20:54:14 --> JoiPlay--> 11 paths are cached.
+2026/04/24 20:54:14 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 20:54:15 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 21:01:40 --> JoiPlay--> 11 paths are cached.
+2026/04/24 21:01:40 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 21:01:40 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 21:03:17 --> JoiPlay--> 11 paths are cached.
+2026/04/24 21:03:17 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 21:03:17 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 21:05:43 --> JoiPlay--> 11 paths are cached.
+2026/04/24 21:05:43 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 21:05:43 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 21:11:18 --> JoiPlay--> 11 paths are cached.
+2026/04/24 21:11:18 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 21:11:18 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 21:23:48 --> JoiPlay--> 11 paths are cached.
+2026/04/24 21:23:48 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 21:23:48 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 21:29:44 --> JoiPlay--> 11 paths are cached.
+2026/04/24 21:29:44 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 21:29:44 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 23:03:29 --> JoiPlay--> 11 paths are cached.
+2026/04/24 23:03:30 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 23:03:30 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 23:13:08 --> JoiPlay--> 11 paths are cached.
+2026/04/24 23:13:08 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 23:13:09 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 23:24:13 --> JoiPlay--> 11 paths are cached.
+2026/04/24 23:24:13 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 23:24:13 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 23:45:05 --> JoiPlay--> 11 paths are cached.
+2026/04/24 23:45:05 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 23:45:05 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 23:45:39 --> JoiPlay--> 11 paths are cached.
+2026/04/24 23:45:39 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 23:45:40 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/24 23:52:40 --> JoiPlay--> 11 paths are cached.
+2026/04/24 23:52:40 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/24 23:52:40 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/25 09:18:32 --> JoiPlay--> 11 paths are cached.
+2026/04/25 09:18:32 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/25 09:18:32 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/25 09:19:12 --> JoiPlay--> 11 paths are cached.
+2026/04/25 09:19:12 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/25 09:19:12 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/25 09:40:39 --> JoiPlay--> 11 paths are cached.
+2026/04/25 09:40:39 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/25 09:40:40 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/25 09:51:15 --> JoiPlay--> 11 paths are cached.
+2026/04/25 09:51:16 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/25 09:51:16 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/25 13:26:50 --> JoiPlay--> 14 paths are cached.
+2026/04/25 13:26:50 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/25 13:26:50 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/25 13:49:52 --> JoiPlay--> 16 paths are cached.
+2026/04/25 13:49:52 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/25 13:49:53 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/25 14:02:18 --> JoiPlay--> 17 paths are cached.
+2026/04/25 14:02:18 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/25 14:02:19 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/25 14:16:14 --> JoiPlay--> 18 paths are cached.
+2026/04/25 14:16:14 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/25 14:16:15 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/25 23:48:27 --> JoiPlay--> 18 paths are cached.
+2026/04/25 23:48:27 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/25 23:48:28 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/26 09:07:29 --> JoiPlay--> 18 paths are cached.
+2026/04/26 09:07:29 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/26 09:07:29 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/27 20:38:17 --> JoiPlay--> 18 paths are cached.
+2026/04/27 20:38:17 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/27 20:38:18 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/27 20:46:51 --> JoiPlay--> 18 paths are cached.
+2026/04/27 20:46:51 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/27 20:46:52 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/04/30 13:55:26 --> JoiPlay--> 19 paths are cached.
+2026/04/30 13:55:26 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/04/30 13:55:26 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/01 09:14:55 --> JoiPlay--> 19 paths are cached.
+2026/05/01 09:14:55 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/01 09:14:56 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/01 09:43:00 --> JoiPlay--> 19 paths are cached.
+2026/05/01 09:43:00 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/01 09:43:01 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/01 09:43:49 --> JoiPlay--> 19 paths are cached.
+2026/05/01 09:43:49 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/01 09:43:50 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/01 09:57:58 --> JoiPlay--> 19 paths are cached.
+2026/05/01 09:57:58 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/01 09:57:59 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/01 10:00:36 --> JoiPlay--> 19 paths are cached.
+2026/05/01 10:00:36 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/01 10:00:37 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/01 10:17:33 --> JoiPlay--> 19 paths are cached.
+2026/05/01 10:17:33 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/01 10:17:34 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/01 12:07:19 --> JoiPlay--> 20 paths are cached.
+2026/05/01 12:07:19 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/01 12:07:20 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/01 12:45:38 --> JoiPlay--> 20 paths are cached.
+2026/05/01 12:45:38 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/01 12:45:39 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/01 12:51:36 --> JoiPlay--> 20 paths are cached.
+2026/05/01 12:51:36 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/01 12:51:37 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/01 13:02:52 --> JoiPlay--> 20 paths are cached.
+2026/05/01 13:02:52 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/01 13:02:53 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/01 14:08:04 --> JoiPlay--> 20 paths are cached.
+2026/05/01 14:08:04 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/01 14:08:05 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/01 17:15:17 --> JoiPlay--> 20 paths are cached.
+2026/05/01 17:15:18 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/01 17:15:19 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/01 21:27:43 --> JoiPlay--> 20 paths are cached.
+2026/05/01 21:27:43 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/01 21:27:44 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/02 10:07:23 --> JoiPlay--> 20 paths are cached.
+2026/05/02 10:07:23 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/02 10:07:24 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/02 17:50:47 --> JoiPlay--> 21 paths are cached.
+2026/05/02 17:50:47 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/02 17:50:48 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/02 21:33:00 --> JoiPlay--> 21 paths are cached.
+2026/05/02 21:33:00 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/02 21:33:01 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/02 22:43:41 --> JoiPlay--> 21 paths are cached.
+2026/05/02 22:43:41 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/02 22:43:42 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/02 22:53:41 --> JoiPlay--> 21 paths are cached.
+2026/05/02 22:53:41 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/02 22:53:42 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/05 10:46:24 --> JoiPlay--> 21 paths are cached.
+2026/05/05 10:46:24 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/05 10:46:25 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/05 20:09:57 --> JoiPlay--> 22 paths are cached.
+2026/05/05 20:09:57 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/05 20:09:58 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/05 20:11:21 --> JoiPlay--> 22 paths are cached.
+2026/05/05 20:11:21 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/05 20:11:22 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/06 17:56:22 --> JoiPlay--> 22 paths are cached.
+2026/05/06 17:56:22 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/06 17:56:23 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/06 18:10:34 --> JoiPlay--> 22 paths are cached.
+2026/05/06 18:10:34 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/06 18:10:35 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/06 18:14:48 --> JoiPlay--> 22 paths are cached.
+2026/05/06 18:14:48 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/06 18:14:49 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/09 10:44:32 --> JoiPlay--> 22 paths are cached.
+2026/05/09 10:44:32 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/09 10:44:33 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/09 11:58:59 --> JoiPlay--> 22 paths are cached.
+2026/05/09 11:59:00 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/09 11:59:00 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/09 12:03:42 --> JoiPlay--> 22 paths are cached.
+2026/05/09 12:03:42 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/09 12:03:43 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/09 12:12:04 --> JoiPlay--> 22 paths are cached.
+2026/05/09 12:12:04 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/09 12:12:05 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/10 10:26:45 --> JoiPlay--> 21 paths are cached.
+2026/05/10 10:26:45 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/10 10:26:46 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/10 15:35:25 --> JoiPlay--> 21 paths are cached.
+2026/05/10 15:35:25 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/10 15:35:26 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/15 10:08:18 --> JoiPlay--> 21 paths are cached.
+2026/05/15 10:08:18 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/15 10:08:19 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/15 10:09:19 --> JoiPlay--> 21 paths are cached.
+2026/05/15 10:09:19 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/15 10:09:20 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/15 20:06:36 --> JoiPlay--> 21 paths are cached.
+2026/05/15 20:06:36 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/15 20:06:37 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/20 10:42:04 --> JoiPlay--> 20 paths are cached.
+2026/05/20 10:42:04 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/20 10:42:05 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/20 16:54:05 --> JoiPlay--> 20 paths are cached.
+2026/05/20 16:54:05 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/20 16:54:06 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/20 18:59:49 --> JoiPlay--> 20 paths are cached.
+2026/05/20 18:59:49 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/20 18:59:51 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/20 20:52:39 --> JoiPlay--> 20 paths are cached.
+2026/05/20 20:52:39 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/20 20:52:40 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/20 21:27:24 --> JoiPlay--> 20 paths are cached.
+2026/05/20 21:27:24 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/20 21:27:25 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/20 22:18:15 --> JoiPlay--> 20 paths are cached.
+2026/05/20 22:18:15 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/20 22:18:16 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/20 22:49:07 --> JoiPlay--> 20 paths are cached.
+2026/05/20 22:49:07 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/20 22:49:08 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/20 23:16:03 --> JoiPlay--> 20 paths are cached.
+2026/05/20 23:16:03 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/20 23:16:04 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/21 09:38:29 --> JoiPlay--> 20 paths are cached.
+2026/05/21 09:38:30 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/21 09:38:30 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/21 10:05:47 --> JoiPlay--> 20 paths are cached.
+2026/05/21 10:05:47 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/21 10:05:48 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/21 10:21:05 --> JoiPlay--> 20 paths are cached.
+2026/05/21 10:21:05 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/21 10:21:06 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/21 11:57:58 --> JoiPlay--> 20 paths are cached.
+2026/05/21 11:57:58 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/21 11:57:59 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/21 13:50:32 --> JoiPlay--> 20 paths are cached.
+2026/05/21 13:50:32 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/21 13:50:33 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/21 14:22:06 --> JoiPlay--> 20 paths are cached.
+2026/05/21 14:22:07 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/21 14:22:08 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/21 16:37:21 --> JoiPlay--> 20 paths are cached.
+2026/05/21 16:37:21 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/21 16:37:23 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/21 16:57:00 --> JoiPlay--> 20 paths are cached.
+2026/05/21 16:57:00 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/21 16:57:01 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/21 20:06:22 --> JoiPlay--> 20 paths are cached.
+2026/05/21 20:06:22 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/21 20:06:23 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/21 20:53:50 --> JoiPlay--> 20 paths are cached.
+2026/05/21 20:53:50 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/21 20:53:51 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/22 10:17:33 --> JoiPlay--> 20 paths are cached.
+2026/05/22 10:17:34 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/22 10:17:34 --> JoiPlay--> File not found : /storage/emulated/0/1Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/22 11:52:12 --> JoiPlay--> 20 paths are cached.
+2026/05/22 11:52:12 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/22 11:52:13 --> JoiPlay--> File not found : /storage/emulated/0/1Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/22 12:38:59 --> JoiPlay--> 20 paths are cached.
+2026/05/22 12:38:59 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/22 12:39:00 --> JoiPlay--> File not found : /storage/emulated/0/1Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/22 16:29:43 --> JoiPlay--> 20 paths are cached.
+2026/05/22 16:29:43 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/22 16:29:44 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/22 20:05:05 --> JoiPlay--> 20 paths are cached.
+2026/05/22 20:05:06 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/22 20:05:06 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/23 16:28:11 --> JoiPlay--> 20 paths are cached.
+2026/05/23 16:28:11 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/23 16:28:12 --> JoiPlay--> File not found : /storage/emulated/0/1Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/23 19:19:53 --> JoiPlay--> 20 paths are cached.
+2026/05/23 19:19:53 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/23 19:19:54 --> JoiPlay--> File not found : /storage/emulated/0/1Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 10:08:58 --> JoiPlay--> 20 paths are cached.
+2026/05/24 10:08:58 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 10:08:59 --> JoiPlay--> File not found : /storage/emulated/0/1Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 10:37:02 --> JoiPlay--> 20 paths are cached.
+2026/05/24 10:37:02 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 10:37:03 --> JoiPlay--> File not found : /storage/emulated/0/1Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 10:39:40 --> JoiPlay--> 20 paths are cached.
+2026/05/24 10:39:40 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 10:39:41 --> JoiPlay--> File not found : /storage/emulated/0/1Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 10:41:52 --> JoiPlay--> 20 paths are cached.
+2026/05/24 10:41:52 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 10:41:53 --> JoiPlay--> File not found : /storage/emulated/0/1Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 10:42:36 --> JoiPlay--> 20 paths are cached.
+2026/05/24 10:42:36 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 10:42:37 --> JoiPlay--> File not found : /storage/emulated/0/1Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 10:49:38 --> JoiPlay--> 20 paths are cached.
+2026/05/24 10:49:38 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 10:49:39 --> JoiPlay--> File not found : /storage/emulated/0/1Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 11:35:25 --> JoiPlay--> 20 paths are cached.
+2026/05/24 11:35:25 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 11:35:26 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 13:21:07 --> JoiPlay--> 20 paths are cached.
+2026/05/24 13:21:07 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 13:21:08 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 13:22:55 --> JoiPlay--> 20 paths are cached.
+2026/05/24 13:22:55 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 13:22:56 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 13:24:21 --> JoiPlay--> 20 paths are cached.
+2026/05/24 13:24:22 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 13:24:22 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 13:37:29 --> JoiPlay--> 21 paths are cached.
+2026/05/24 13:37:30 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 13:37:31 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 13:46:02 --> JoiPlay--> 21 paths are cached.
+2026/05/24 13:46:02 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 13:46:03 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 14:05:03 --> JoiPlay--> 21 paths are cached.
+2026/05/24 14:05:04 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 14:05:04 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 14:18:57 --> JoiPlay--> 21 paths are cached.
+2026/05/24 14:18:57 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 14:18:58 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 14:26:10 --> JoiPlay--> 21 paths are cached.
+2026/05/24 14:26:10 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 14:26:11 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 14:45:41 --> JoiPlay--> 21 paths are cached.
+2026/05/24 14:45:41 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 14:45:42 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 14:50:42 --> JoiPlay--> 21 paths are cached.
+2026/05/24 14:50:42 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 14:50:43 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 14:51:28 --> JoiPlay--> 21 paths are cached.
+2026/05/24 14:51:28 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 14:51:29 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/24 14:53:54 --> JoiPlay--> 21 paths are cached.
+2026/05/24 14:53:54 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/24 14:53:55 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
+2026/05/25 19:39:49 --> JoiPlay--> 21 paths are cached.
+2026/05/25 19:39:49 --> JoiPlay--> Executable File URI = http://127.0.0.1:4263/index.html
+2026/05/25 19:39:50 --> JoiPlay--> File not found : /storage/emulated/0/Aether Blade beta 1.4.0💻/favicon.ico
